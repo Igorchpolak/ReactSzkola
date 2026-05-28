@@ -1,0 +1,3 @@
+dwa pola tekstowe ktorych zawartosc znika po 5 sekundach i pojawia sie zamieniona po nastepnych dwoch.
+Musi byc zegar mierzacy tylko sekundy od ostatniej zamiany.
+Musi byc licznik zamian ktory przybiera czerwoby kolort na dwie sekundy podczas gdy pola zamieniaja napisy.  Po dwoch sekundach jego kolor jest spowrotem niebieski i zwieksza wartoisc o jeden

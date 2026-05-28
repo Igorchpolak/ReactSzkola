@@ -1,0 +1,52 @@
+import React, { useState, useEffect, useRef } from "react";
+
+export default function App() {
+  const [text, setText] = useState("");
+  const [warningVisible, setWarningVisible] = useState(false);
+  const inputRef = useRef(null);
+
+
+  useEffect(() => {
+    inputRef.current.focus();
+  }, []);
+
+
+  useEffect(() => {
+    if (text.length > 10) {
+      setWarningVisible(true);
+      setTimeout(() => {
+        setWarningVisible(false);
+      }, 2000); 
+    } else {
+      setWarningVisible(false);
+    }
+  }, [text]);
+
+  const handleConfirm = () => {
+    if (!text) return;
+
+    setText("");
+    setWarningVisible(false);
+    inputRef.current.focus();
+  };
+
+  return (
+    <div>
+      <input
+        ref={inputRef}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Wpisz tekst..."
+      />
+
+      <button onClick={handleConfirm}>
+        Zatwierdź
+      </button>
+
+      {warningVisible && <p style={{ color: "red" }}>Tekst za dług</p>}
+
+      <p>Liczba znaków: {text.length}</p>
+      <p>Aktualny tekst: {text}</p>
+    </div>
+  );
+}
